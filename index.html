@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="صندوق الأدوات — تطبيق شامل يضم الآلة الحاسبة، التحويلات الفورية، حاسبات التسوق والمال والوقت والصحة والمنزل مع دليل معادلات مفصل">
+  <title>صندوق الأدوات | My Toolbox</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- خلفية القائمة الجانبية -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- القائمة الجانبية (Multi-Tool Menu) -->
+  <aside class="drawer" id="drawer" aria-label="قائمة الأدوات">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <div class="brand-logo">🧰</div>
+        <div>
+          <h2>صندوق الأدوات</h2>
+          <p>My Toolbox Pro</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="إغلاق القائمة">✕</button>
+    </div>
+
+    <div class="drawer-search">
+      <input type="search" id="toolSearchInput" placeholder="ابحث عن أداة... (كيلو، عمر، عملات...)" autocomplete="off">
+    </div>
+
+    <nav class="drawer-nav" id="drawerNav">
+      <!-- الأساسيات -->
+      <div class="nav-group open">
+        <button type="button" class="nav-group-title" data-toggle-group>
+          <span>🧮 الأساسيات</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button type="button" class="nav-item active" data-target="calc-standard" data-keywords="آلة حاسبة قياسية حساب جمع طرح ضرب قسمة">الآلة الحاسبة القياسية</button>
+          <button type="button" class="nav-item" data-target="calc-scientific" data-keywords="حاسبة علمية جذر أس ساين كوساين لوغاريتم sin cos tan">الآلة الحاسبة العلمية</button>
+        </div>
+      </div>
+
+      <!-- التسوق والمال -->
+      <div class="nav-group open">
+        <button type="button" class="nav-group-title" data-toggle-group>
+          <span>🛒 التسوق والمال</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button type="button" class="nav-item" data-target="weight-price" data-keywords="كيلو غرام سعر وزن تسوق مقارنة أوفر لحم فواكه">سعر الغرام والكيلو</button>
+          <button type="button" class="nav-item" data-target="percentage" data-keywords="نسبة مئوية بالمية زيادة نقصان %">حاسبة النسب المئوية</button>
+          <button type="button" class="nav-item" data-target="discount" data-keywords="خصم تخفيض قبل بعد السعر الأصلي ضريبة">الخصومات والسعر قبل/بعد</button>
+          <button type="button" class="nav-item" data-target="currency" data-keywords="عملات دولار دينار يورو درهم ريال صرف">محوّل العملات</button>
+          <button type="button" class="nav-item" data-target="split-bill" data-keywords="تقسيم فاتورة مبلغ أشخاص مطعم حصة">تقسيم مبلغ بين أشخاص</button>
+          <button type="button" class="nav-item" data-target="profit" data-keywords="ربح هامش تسعير تجارة بيع شراء تكلفة">هامش الربح والتسعير</button>
+          <button type="button" class="nav-item" data-target="loan" data-keywords="قرض قسط شهري أقساط فائدة دفعة">حاسبة الأقساط والقروض</button>
+        </div>
+      </div>
+
+      <!-- التحويلات الفورية -->
+      <div class="nav-group open">
+        <button type="button" class="nav-group-title" data-toggle-group>
+          <span>🔄 التحويلات الفورية</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button type="button" class="nav-item" data-target="conv-weight" data-keywords="تحويل وزن كيلو غرام طن باوند أونصة مثقال">محوّل الوزن</button>
+          <button type="button" class="nav-item" data-target="conv-length" data-keywords="تحويل طول مسافة متر سنتيمتر كيلو إنش قدم ميل">محوّل الطول والمسافة</button>
+          <button type="button" class="nav-item" data-target="conv-volume" data-keywords="تحويل حجم سعة لتر مللتر غالون كوب متر مكعب">محوّل الحجم والسعة</button>
+          <button type="button" class="nav-item" data-target="conv-time" data-keywords="تحويل وقت ثانية دقيقة ساعة يوم أسبوع شهر سنة">محوّل الوقت</button>
+          <button type="button" class="nav-item" data-target="conv-temp" data-keywords="تحويل حرارة مئوية فهرنهايت كلفن طقس">محوّل درجة الحرارة</button>
+          <button type="button" class="nav-item" data-target="conv-area" data-keywords="تحويل مساحة متر مربع دونم هكتار فدان قدم">محوّل المساحة</button>
+          <button type="button" class="nav-item" data-target="conv-speed" data-keywords="تحويل سرعة كيلومتر بالساعة ميل عقدة">محوّل السرعة</button>
+          <button type="button" class="nav-item" data-target="conv-data" data-keywords="تحويل تخزين بيانات بايت ميجابايت جيجابايت تيرابايت">محوّل سعة التخزين</button>
+        </div>
+      </div>
+
+      <!-- الوقت والتاريخ -->
+      <div class="nav-group open">
+        <button type="button" class="nav-group-title" data-toggle-group>
+          <span>📅 الوقت والتاريخ</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button type="button" class="nav-item" data-target="age-date" data-keywords="حساب العمر تاريخين ميلاد فرق أيام أشهر سنوات">حساب العمر وتاريخين</button>
+          <button type="button" class="nav-item" data-target="time-diff" data-keywords="فرق وقت ساعتين دوام شفت استراحة أجر">الوقت بين ساعتين</button>
+        </div>
+      </div>
+
+      <!-- المنزل والصحة والحياة اليومية -->
+      <div class="nav-group open">
+        <button type="button" class="nav-group-title" data-toggle-group>
+          <span>🏠 المنزل والصحة</span>
+          <span class="chevron">▾</span>
+        </button>
+        <div class="nav-group-items">
+          <button type="button" class="nav-item" data-target="room-area" data-keywords="مساحة غرفة سيراميك كاشي صبغ طلاء محيط حجم بناء">مساحة الغرفة والمواد</button>
+          <button type="button" class="nav-item" data-target="bmi-health" data-keywords="صحة وزن مثالي كتلة الجسم bmi سعرات حرارية ماء">حاسبة الصحة و BMI</button>
+          <button type="button" class="nav-item" data-target="fuel-trip" data-keywords="وقود بنزين سيارة رحلة صرفية مسافة لتر">الوقود وتكلفة الرحلة</button>
+          <button type="button" class="nav-item" data-target="electricity" data-keywords="كهرباء أمبير واط فولت مولدة فاتورة استهلاك">الكهرباء والأمبيرات</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="drawer-footer">
+      <button type="button" class="guide-cta-btn" id="openFullGuideBtn">
+        <span>📖</span>
+        <span>دليل المعادلات والمساعدة الشامل</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- الهيكل الرئيسي للتطبيق -->
+  <div class="app-shell">
+    <header class="topbar">
+      <button type="button" class="icon-btn" id="menuToggleBtn" aria-label="فتح قائمة الأدوات" title="قائمة الأدوات">
+        <span class="hamburger">☰</span>
+      </button>
+
+      <div class="topbar-center">
+        <h1 id="currentToolTitle">الآلة الحاسبة القياسية</h1>
+        <span id="currentToolCategory">الأساسيات</span>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="help-chip" id="openGuideBtn" title="دليل المساعدة وشرح المعادلات">
+          <span>؟</span>
+          <span class="help-chip-text">الدليل</span>
+        </button>
+        <button type="button" class="theme-switch" id="themeToggle" aria-label="تبديل المظهر" title="تبديل الوضع الليلي والنهاري">
+          <span class="switch-thumb" id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- شريط اختصارات سريعة للأدوات الأكثر استخداماً -->
+    <div class="quick-bar" id="quickBar" aria-label="وصول سريع">
+      <button type="button" class="quick-pill active" data-target="calc-standard">🧮 حاسبة</button>
+      <button type="button" class="quick-pill" data-target="weight-price">⚖️ كيلو/غرام</button>
+      <button type="button" class="quick-pill" data-target="discount">🏷️ خصم</button>
+      <button type="button" class="quick-pill" data-target="percentage">％ نسبة</button>
+      <button type="button" class="quick-pill" data-target="currency">💱 عملات</button>
+      <button type="button" class="quick-pill" data-target="split-bill">👥 تقسيم</button>
+      <button type="button" class="quick-pill" data-target="age-date">🎂 عمر</button>
+      <button type="button" class="quick-pill" data-target="time-diff">⏱️ وقت</button>
+      <button type="button" class="quick-pill" data-target="room-area">📐 غرفة</button>
+      <button type="button" class="quick-pill" data-target="bmi-health">❤️ BMI</button>
+    </div>
+
+    <main id="workspace">
+
+      <!-- =========================================================
+           1. الآلة الحاسبة القياسية
+           ========================================================= -->
+      <section class="tool-view" id="tool-calc-standard" data-tool="calc-standard">
+        <div class="tool-head">
+          <div>
+            <h2>الآلة الحاسبة القياسية</h2>
+            <p>سريعة، دقيقة، وتدعم سجل العمليات ونسخ الناتج</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="calc-standard">؟ شرح</button>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-display">
+            <div class="calc-history-toggle">
+              <button type="button" class="mini-pill" id="toggleStdHistoryBtn">🕒 السجل (<span id="stdHistoryCount">0</span>)</button>
+              <button type="button" class="mini-pill" id="copyStdResultBtn">📋 نسخ الناتج</button>
+            </div>
+            <div class="calc-expression" id="stdExpression">0</div>
+            <div class="calc-result" id="stdResult">0</div>
+          </div>
+
+          <div class="calc-history-drawer" id="stdHistoryDrawer" hidden>
+            <div class="history-head">
+              <span>آخر العمليات</span>
+              <button type="button" class="text-danger-btn" id="clearStdHistoryBtn">مسح السجل</button>
+            </div>
+            <div class="history-items" id="stdHistoryList"></div>
+          </div>
+
+          <div class="calc-grid" id="stdKeypad" dir="ltr">
+            <button type="button" class="key key-fn" data-std="clear">C</button>
+            <button type="button" class="key key-fn" data-std="sign">+/−</button>
+            <button type="button" class="key key-fn" data-std="percent">%</button>
+            <button type="button" class="key key-op" data-std="/">÷</button>
+
+            <button type="button" class="key" data-std="7">7</button>
+            <button type="button" class="key" data-std="8">8</button>
+            <button type="button" class="key" data-std="9">9</button>
+            <button type="button" class="key key-op" data-std="*">×</button>
+
+            <button type="button" class="key" data-std="4">4</button>
+            <button type="button" class="key" data-std="5">5</button>
+            <button type="button" class="key" data-std="6">6</button>
+            <button type="button" class="key key-op" data-std="-">−</button>
+
+            <button type="button" class="key" data-std="1">1</button>
+            <button type="button" class="key" data-std="2">2</button>
+            <button type="button" class="key" data-std="3">3</button>
+            <button type="button" class="key key-op" data-std="+">+</button>
+
+            <button type="button" class="key" data-std=".">.</button>
+            <button type="button" class="key" data-std="0">0</button>
+            <button type="button" class="key key-fn" data-std="back">⌫</button>
+            <button type="button" class="key key-eq" data-std="=">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. الآلة الحاسبة العلمية
+           ========================================================= -->
+      <section class="tool-view" id="tool-calc-scientific" data-tool="calc-scientific" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>الآلة الحاسبة العلمية</h2>
+            <p>دوال مثلثية، جذور، أسس، لوغاريتمات، ومضروب</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="calc-scientific">؟ شرح</button>
+        </div>
+
+        <div class="calc-card">
+          <div class="calc-display">
+            <div class="calc-history-toggle">
+              <button type="button" class="mini-pill active-pill" id="sciAngleModeBtn">الزاوية: DEG</button>
+              <button type="button" class="mini-pill" id="copySciResultBtn">📋 نسخ الناتج</button>
+            </div>
+            <div class="calc-expression" id="sciExpression">0</div>
+            <div class="calc-result" id="sciResult">0</div>
+          </div>
+
+          <div class="calc-grid sci-grid" id="sciKeypad" dir="ltr">
+            <button type="button" class="key key-sci" data-sci="sin(">sin</button>
+            <button type="button" class="key key-sci" data-sci="cos(">cos</button>
+            <button type="button" class="key key-sci" data-sci="tan(">tan</button>
+            <button type="button" class="key key-sci" data-sci="log(">log</button>
+            <button type="button" class="key key-sci" data-sci="ln(">ln</button>
+
+            <button type="button" class="key key-sci" data-sci="(">(</button>
+            <button type="button" class="key key-sci" data-sci=")">)</button>
+            <button type="button" class="key key-sci" data-sci="sqrt(">√</button>
+            <button type="button" class="key key-sci" data-sci="^2">x²</button>
+            <button type="button" class="key key-sci" data-sci="^">xʸ</button>
+
+            <button type="button" class="key key-sci" data-sci="pi">π</button>
+            <button type="button" class="key key-fn" data-sci="clear">C</button>
+            <button type="button" class="key key-fn" data-sci="back">⌫</button>
+            <button type="button" class="key key-fn" data-sci="%">%</button>
+            <button type="button" class="key key-op" data-sci="/">÷</button>
+
+            <button type="button" class="key key-sci" data-sci="e">e</button>
+            <button type="button" class="key" data-sci="7">7</button>
+            <button type="button" class="key" data-sci="8">8</button>
+            <button type="button" class="key" data-sci="9">9</button>
+            <button type="button" class="key key-op" data-sci="*">×</button>
+
+            <button type="button" class="key key-sci" data-sci="!">n!</button>
+            <button type="button" class="key" data-sci="4">4</button>
+            <button type="button" class="key" data-sci="5">5</button>
+            <button type="button" class="key" data-sci="6">6</button>
+            <button type="button" class="key key-op" data-sci="-">−</button>
+
+            <button type="button" class="key key-sci" data-sci="1/">1/x</button>
+            <button type="button" class="key" data-sci="1">1</button>
+            <button type="button" class="key" data-sci="2">2</button>
+            <button type="button" class="key" data-sci="3">3</button>
+            <button type="button" class="key key-op" data-sci="+">+</button>
+
+            <button type="button" class="key key-sci" data-sci="abs(">|x|</button>
+            <button type="button" class="key" data-sci="00">00</button>
+            <button type="button" class="key" data-sci="0">0</button>
+            <button type="button" class="key" data-sci=".">.</button>
+            <button type="button" class="key key-eq" data-sci="=">=</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. حاسبة سعر الغرام والكيلو (+ مقارنة أيهما أوفر)
+           ========================================================= -->
+      <section class="tool-view" id="tool-weight-price" data-tool="weight-price" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة سعر الغرام والكيلو</h2>
+            <p>احسب السعر لأي وزن، أو اعرف كم غراماً يشتريه مبلغك، أو قارن بين عبوتين</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="weight-price">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="sub-tabs" role="tablist">
+          <button type="button" class="sub-tab active" data-wp-tab="by-weight">من الوزن إلى السعر</button>
+          <button type="button" class="sub-tab" data-wp-tab="by-money">من المبلغ إلى الوزن</button>
+          <button type="button" class="sub-tab" data-wp-tab="compare">أيهما أوفر؟</button>
+        </div>
+
+        <!-- الوضع 1: من الوزن إلى السعر -->
+        <div class="card wp-pane" id="wp-pane-by-weight">
+          <div class="input-grid">
+            <div class="field">
+              <label for="wpKiloPrice">سعر الكيلو الواحد (د.ع)</label>
+              <input type="number" id="wpKiloPrice" inputmode="decimal" placeholder="مثلاً: 17500" value="17500">
+            </div>
+            <div class="field">
+              <label for="wpWeightVal">الوزن المطلوب</label>
+              <div class="input-combo">
+                <input type="number" id="wpWeightVal" inputmode="decimal" placeholder="مثلاً: 350" value="350">
+                <select id="wpWeightUnit">
+                  <option value="g" selected>غرام</option>
+                  <option value="kg">كيلو</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="chip-presets">
+            <span>أوزان سريعة:</span>
+            <button type="button" class="preset-chip" data-wp-gram="100">100 غ</button>
+            <button type="button" class="preset-chip" data-wp-gram="250">ربع كيلو (250غ)</button>
+            <button type="button" class="preset-chip" data-wp-gram="350">350 غ</button>
+            <button type="button" class="preset-chip" data-wp-gram="500">نصف كيلو (500غ)</button>
+            <button type="button" class="preset-chip" data-wp-gram="750">750 غ</button>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">السعر المطلوب دفعه</span>
+            <strong class="hero-value" id="wpPriceOut">6,125 د.ع</strong>
+            <div class="hero-sub-grid">
+              <div><small>سعر الغرام الواحد</small><b id="wpPerGramOut">17.5 د.ع</b></div>
+              <div><small>سعر الـ 100 غرام</small><b id="wpPer100Out">1,750 د.ع</b></div>
+              <div><small>سعر ربع كيلو</small><b id="wpQuarterOut">4,375 د.ع</b></div>
+              <div><small>سعر نصف كيلو</small><b id="wpHalfOut">8,750 د.ع</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- الوضع 2: من المبلغ إلى الوزن -->
+        <div class="card wp-pane" id="wp-pane-by-money" hidden>
+          <div class="input-grid">
+            <div class="field">
+              <label for="wpRevKiloPrice">سعر الكيلو الواحد (د.ع)</label>
+              <input type="number" id="wpRevKiloPrice" inputmode="decimal" placeholder="مثلاً: 17500" value="17500">
+            </div>
+            <div class="field">
+              <label for="wpBudget">المبلغ الذي تريد الشراء به (د.ع)</label>
+              <input type="number" id="wpBudget" inputmode="decimal" placeholder="مثلاً: 5000" value="5000">
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">الوزن الذي ستحصل عليه</span>
+            <strong class="hero-value" id="wpGramsOut">285.7 غرام</strong>
+            <div class="hero-sub-grid">
+              <div><small>بالكيلوغرام</small><b id="wpKilosOut">0.286 كغم</b></div>
+              <div><small>نسبة من الكيلو</small><b id="wpPercentKiloOut">28.6%</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- الوضع 3: مقارنة عبوتين أيهما أوفر -->
+        <div class="card wp-pane" id="wp-pane-compare" hidden>
+          <div class="compare-cols">
+            <div class="compare-box">
+              <h4>المنتج الأول (أ)</h4>
+              <div class="field">
+                <label for="cmpPriceA">السعر</label>
+                <input type="number" id="cmpPriceA" inputmode="decimal" placeholder="مثلاً: 4500" value="4500">
+              </div>
+              <div class="field">
+                <label for="cmpWeightA">الوزن (بالغرام)</label>
+                <input type="number" id="cmpWeightA" inputmode="decimal" placeholder="مثلاً: 350" value="350">
+              </div>
+              <div class="compare-unit-price">سعر الكيلو: <b id="cmpKiloA">—</b></div>
+            </div>
+
+            <div class="compare-box">
+              <h4>المنتج الثاني (ب)</h4>
+              <div class="field">
+                <label for="cmpPriceB">السعر</label>
+                <input type="number" id="cmpPriceB" inputmode="decimal" placeholder="مثلاً: 7000" value="7000">
+              </div>
+              <div class="field">
+                <label for="cmpWeightB">الوزن (بالغرام)</label>
+                <input type="number" id="cmpWeightB" inputmode="decimal" placeholder="مثلاً: 600" value="600">
+              </div>
+              <div class="compare-unit-price">سعر الكيلو: <b id="cmpKiloB">—</b></div>
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">النتيجة</span>
+            <strong class="hero-value hero-sm" id="cmpVerdictOut">—</strong>
+            <p class="hero-note" id="cmpDetailOut">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. حاسبة النسب المئوية الشاملة
+           ========================================================= -->
+      <section class="tool-view" id="tool-percentage" data-tool="percentage" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة النسب المئوية الشاملة</h2>
+            <p>كل معادلات النسب المئوية في شاشة واحدة بحساب فوري</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="percentage">؟ شرح المعادلة</button>
+        </div>
+
+        <!-- حالة 1 -->
+        <div class="card pct-card">
+          <h4>1. كم يساوي نسبة معينة من مبلغ؟</h4>
+          <div class="inline-formula">
+            <span>كم يساوي</span>
+            <input type="number" id="pct1Rate" inputmode="decimal" value="15" placeholder="15">
+            <span>% من</span>
+            <input type="number" id="pct1Base" inputmode="decimal" value="50000" placeholder="50000">
+          </div>
+          <div class="mini-result-bar">
+            <span>الناتج:</span>
+            <strong id="pct1Out">7,500</strong>
+          </div>
+        </div>
+
+        <!-- حالة 2 -->
+        <div class="card pct-card">
+          <h4>2. كم نسبة رقم من رقم آخر؟</h4>
+          <div class="inline-formula">
+            <span>الرقم</span>
+            <input type="number" id="pct2Part" inputmode="decimal" value="250" placeholder="250">
+            <span>يمثل كم % من</span>
+            <input type="number" id="pct2Whole" inputmode="decimal" value="1000" placeholder="1000">
+          </div>
+          <div class="mini-result-bar">
+            <span>النسبة المئوية:</span>
+            <strong id="pct2Out">25%</strong>
+          </div>
+        </div>
+
+        <!-- حالة 3 -->
+        <div class="card pct-card">
+          <h4>3. نسبة الزيادة أو النقصان بين رقمين</h4>
+          <div class="inline-formula">
+            <span>تغيّر من</span>
+            <input type="number" id="pct3From" inputmode="decimal" value="20000" placeholder="20000">
+            <span>إلى</span>
+            <input type="number" id="pct3To" inputmode="decimal" value="25000" placeholder="25000">
+          </div>
+          <div class="mini-result-bar">
+            <span>نسبة التغير:</span>
+            <strong id="pct3Out">+25% (زيادة 5,000)</strong>
+          </div>
+        </div>
+
+        <!-- حالة 4 -->
+        <div class="card pct-card">
+          <h4>4. إضافة أو طرح نسبة مئوية من رقم</h4>
+          <div class="inline-formula">
+            <input type="number" id="pct4Base" inputmode="decimal" value="100000" placeholder="100000">
+            <select id="pct4Op">
+              <option value="add">زائد (+)</option>
+              <option value="sub">ناقص (−)</option>
+            </select>
+            <input type="number" id="pct4Rate" inputmode="decimal" value="10" placeholder="10">
+            <span>%</span>
+          </div>
+          <div class="mini-result-bar">
+            <span>الناتج النهائي:</span>
+            <strong id="pct4Out">110,000</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. حاسبة الخصومات والسعر قبل وبعد
+           ========================================================= -->
+      <section class="tool-view" id="tool-discount" data-tool="discount" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة الخصومات والسعر قبل وبعد</h2>
+            <p>احسب السعر بعد التخفيض أو اعرف السعر الأصلي قبل الخصم</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="discount">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-disc-tab="after">حساب السعر بعد الخصم</button>
+          <button type="button" class="sub-tab" data-disc-tab="before">معرفة السعر قبل الخصم</button>
+        </div>
+
+        <!-- بعد الخصم -->
+        <div class="card disc-pane" id="disc-pane-after">
+          <div class="input-grid">
+            <div class="field">
+              <label for="discOrigPrice">السعر الأصلي قبل الخصم</label>
+              <input type="number" id="discOrigPrice" inputmode="decimal" value="50000" placeholder="50000">
+            </div>
+            <div class="field">
+              <label for="discPercent">نسبة الخصم (%)</label>
+              <input type="number" id="discPercent" inputmode="decimal" value="20" placeholder="20">
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="discExtra">خصم إضافي % <span class="opt">(اختياري)</span></label>
+              <input type="number" id="discExtra" inputmode="decimal" value="0" placeholder="0">
+            </div>
+            <div class="field">
+              <label for="discTax">ضريبة / خدمة % <span class="opt">(اختياري)</span></label>
+              <input type="number" id="discTax" inputmode="decimal" value="0" placeholder="0">
+            </div>
+          </div>
+
+          <div class="chip-presets">
+            <span>خصومات شائعة:</span>
+            <button type="button" class="preset-chip" data-disc-pct="10">10%</button>
+            <button type="button" class="preset-chip" data-disc-pct="15">15%</button>
+            <button type="button" class="preset-chip" data-disc-pct="20">20%</button>
+            <button type="button" class="preset-chip" data-disc-pct="25">25%</button>
+            <button type="button" class="preset-chip" data-disc-pct="30">30%</button>
+            <button type="button" class="preset-chip" data-disc-pct="50">50%</button>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">السعر النهائي بعد الخصم</span>
+            <strong class="hero-value" id="discFinalOut">40,000</strong>
+            <div class="hero-sub-grid">
+              <div><small>مبلغ التوفير الكلي</small><b id="discSavedOut">10,000</b></div>
+              <div><small>نسبة التوفير الفعلية</small><b id="discEffRateOut">20%</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- قبل الخصم -->
+        <div class="card disc-pane" id="disc-pane-before" hidden>
+          <div class="input-grid">
+            <div class="field">
+              <label for="discAfterPrice">السعر الحالي بعد الخصم</label>
+              <input type="number" id="discAfterPrice" inputmode="decimal" value="40000" placeholder="40000">
+            </div>
+            <div class="field">
+              <label for="discAppliedPct">نسبة الخصم التي طُبّقت (%)</label>
+              <input type="number" id="discAppliedPct" inputmode="decimal" value="20" placeholder="20">
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">السعر الأصلي قبل الخصم</span>
+            <strong class="hero-value" id="discBeforeOut">50,000</strong>
+            <div class="hero-sub-grid">
+              <div><small>قيمة الخصم الذي حصلت عليه</small><b id="discBeforeSavedOut">10,000</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. محوّل العملات
+           ========================================================= -->
+      <section class="tool-view" id="tool-currency" data-tool="currency" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل العملات</h2>
+            <p>تحويل فوري بين 10 عملات مع إمكانية تعديل أسعار الصرف وحفظها</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="inline-guide-btn" id="openRatesModalBtn">⚙ تعديل الأسعار</button>
+            <button type="button" class="inline-guide-btn" data-guide="currency">؟ شرح</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="input-grid">
+            <div class="field">
+              <label for="currAmount">المبلغ</label>
+              <input type="number" id="currAmount" inputmode="decimal" value="100" placeholder="100">
+            </div>
+            <div class="field">
+              <label for="currFrom">من عملة</label>
+              <select id="currFrom"></select>
+            </div>
+          </div>
+
+          <div class="swap-row">
+            <button type="button" class="swap-btn" id="swapCurrBtn">⇅ تبديل العملتين</button>
+          </div>
+
+          <div class="field">
+            <label for="currTo">إلى عملة</label>
+            <select id="currTo"></select>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label" id="currRateHint">1 USD = 1,500 IQD</span>
+            <strong class="hero-value" id="currMainOut">150,000 د.ع</strong>
+          </div>
+
+          <div class="section-divider"><span>التحويل المباشر لبقية العملات</span></div>
+          <div class="currency-all-grid" id="currencyAllGrid"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           7. تقسيم مبلغ / فاتورة بين عدة أشخاص
+           ========================================================= -->
+      <section class="tool-view" id="tool-split-bill" data-tool="split-bill" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>تقسيم مبلغ بين عدة أشخاص</h2>
+            <p>قسّم فاتورة مطعم أو رحلة أو قطية مع الخدمة والتقريب العراقي</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="split-bill">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="card">
+          <div class="input-grid">
+            <div class="field">
+              <label for="splitTotal">المبلغ الإجمالي (د.ع)</label>
+              <input type="number" id="splitTotal" inputmode="decimal" value="65000" placeholder="65000">
+            </div>
+            <div class="field">
+              <label for="splitPeople">عدد الأشخاص</label>
+              <div class="stepper">
+                <button type="button" class="step-btn" id="splitMinusBtn">−</button>
+                <input type="number" id="splitPeople" inputmode="numeric" min="1" value="4">
+                <button type="button" class="step-btn" id="splitPlusBtn">＋</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="splitTip">خدمة / إكرامية (%)</label>
+              <input type="number" id="splitTip" inputmode="decimal" value="0" placeholder="0">
+            </div>
+            <div class="field">
+              <label for="splitRound">التقريب التلقائي</label>
+              <select id="splitRound">
+                <option value="1">بدون تقريب (دقيق)</option>
+                <option value="250" selected>لأقرب 250 د.ع</option>
+                <option value="500">لأقرب 500 د.ع</option>
+                <option value="1000">لأقرب 1,000 د.ع</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">حصة الشخص الواحد</span>
+            <strong class="hero-value" id="splitPerPersonOut">16,250 د.ع</strong>
+            <div class="hero-sub-grid">
+              <div><small>الحصة الدقيقة</small><b id="splitExactOut">16,250 د.ع</b></div>
+              <div><small>الإجمالي مع الخدمة</small><b id="splitGrandOut">65,000 د.ع</b></div>
+              <div><small>قيمة الخدمة</small><b id="splitTipAmtOut">0 د.ع</b></div>
+              <div><small>الفائض من التقريب</small><b id="splitRemainderOut">0 د.ع</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. حاسبة هامش الربح والتسعير
+           ========================================================= -->
+      <section class="tool-view" id="tool-profit" data-tool="profit" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة هامش الربح والتسعير</h2>
+            <p>احسب صافي الربح ونسبته، أو حدّد سعر البيع المناسب لتحقيق ربح معين</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="profit">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-prof-tab="calc">حساب الربح الفعلي</button>
+          <button type="button" class="sub-tab" data-prof-tab="target">تحديد سعر البيع</button>
+        </div>
+
+        <div class="card prof-pane" id="prof-pane-calc">
+          <div class="input-grid">
+            <div class="field">
+              <label for="profBuy">سعر الشراء / التكلفة</label>
+              <input type="number" id="profBuy" inputmode="decimal" value="40000">
+            </div>
+            <div class="field">
+              <label for="profExtra">مصاريف إضافية (شحن/توصيل)</label>
+              <input type="number" id="profExtra" inputmode="decimal" value="5000">
+            </div>
+          </div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="profSell">سعر البيع</label>
+              <input type="number" id="profSell" inputmode="decimal" value="60000">
+            </div>
+            <div class="field">
+              <label for="profQty">الكمية (قطعة)</label>
+              <input type="number" id="profQty" inputmode="numeric" value="1" min="1">
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">صافي الربح الإجمالي</span>
+            <strong class="hero-value" id="profNetOut">15,000</strong>
+            <div class="hero-sub-grid">
+              <div><small>نسبة الربح على التكلفة (Markup)</small><b id="profMarkupOut">33.3%</b></div>
+              <div><small>هامش الربح من البيع (Margin)</small><b id="profMarginOut">25%</b></div>
+              <div><small>إجمالي التكلفة</small><b id="profTotalCostOut">45,000</b></div>
+              <div><small>إجمالي المبيعات</small><b id="profTotalRevOut">60,000</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card prof-pane" id="prof-pane-target" hidden>
+          <div class="input-grid">
+            <div class="field">
+              <label for="profTargetCost">تكلفة المنتج</label>
+              <input type="number" id="profTargetCost" inputmode="decimal" value="40000">
+            </div>
+            <div class="field">
+              <label for="profTargetRate">نسبة الربح المطلوبة (%)</label>
+              <input type="number" id="profTargetRate" inputmode="decimal" value="25">
+            </div>
+          </div>
+          <div class="hero-result-box">
+            <span class="hero-label">سعر البيع المقترح (على أساس التكلفة)</span>
+            <strong class="hero-value" id="profTargetSellOut">50,000</strong>
+            <div class="hero-sub-grid">
+              <div><small>الربح لكل قطعة</small><b id="profTargetGainOut">10,000</b></div>
+              <div><small>لو كان هامش ربح صافي (Margin)</small><b id="profTargetMarginOut">53,333</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. حاسبة الأقساط والقروض
+           ========================================================= -->
+      <section class="tool-view" id="tool-loan" data-tool="loan" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة الأقساط والقروض</h2>
+            <p>احسب القسط الشهري وإجمالي الفوائد قبل الشراء بالتقسيط أو الاقتراض</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="loan">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="card">
+          <div class="input-grid">
+            <div class="field">
+              <label for="loanAmount">المبلغ الكلي (د.ع)</label>
+              <input type="number" id="loanAmount" inputmode="decimal" value="10000000">
+            </div>
+            <div class="field">
+              <label for="loanDown">الدفعة المقدمة (د.ع)</label>
+              <input type="number" id="loanDown" inputmode="decimal" value="2000000">
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="loanRate">نسبة الفائدة السنوية (%)</label>
+              <input type="number" id="loanRate" inputmode="decimal" value="8" step="0.1">
+            </div>
+            <div class="field">
+              <label for="loanMonths">مدة التقسيط (بالأشهر)</label>
+              <input type="number" id="loanMonths" inputmode="numeric" value="24" min="1">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loanType">طريقة حساب الفائدة</label>
+            <select id="loanType">
+              <option value="reducing">فائدة متناقصة (النظام البنكي القياسي)</option>
+              <option value="flat">فائدة ثابتة (نظام الأقساط التجارية المحلي)</option>
+            </select>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">القسط الشهري</span>
+            <strong class="hero-value" id="loanMonthlyOut">361,818 د.ع</strong>
+            <div class="hero-sub-grid">
+              <div><small>المبلغ المموّل</small><b id="loanPrincipalOut">8,000,000 د.ع</b></div>
+              <div><small>إجمالي الفوائد</small><b id="loanInterestOut">683,632 د.ع</b></div>
+              <div><small>إجمالي المدفوع (مع المقدمة)</small><b id="loanTotalOut">10,683,632 د.ع</b></div>
+              <div><small>المدة بالسنوات</small><b id="loanYearsOut">2 سنة</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           10-17. التحويلات الفورية (حاوية ديناميكية تُبنى عبر converters.js)
+           ========================================================= -->
+      <section class="tool-view" id="tool-conv-weight" data-tool="conv-weight" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل الوزن</h2>
+            <p>اكتب في أي خانة لتتحوّل جميع وحدات الوزن فوراً (بما فيها المثقال)</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-weight">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-weight"></div>
+      </section>
+
+      <section class="tool-view" id="tool-conv-length" data-tool="conv-length" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل الطول والمسافة</h2>
+            <p>حوّل فورياً بين المتر، السنتيمتر، الإنش، القدم، والميل</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-length">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-length"></div>
+      </section>
+
+      <section class="tool-view" id="tool-conv-volume" data-tool="conv-volume" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل الحجم والسعة</h2>
+            <p>حوّل بين اللتر، المللتر، المتر المكعب، الغالون، والأكواب</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-volume">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-volume"></div>
+      </section>
+
+      <section class="tool-view" id="tool-conv-time" data-tool="conv-time" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل الوقت</h2>
+            <p>حوّل بين الثواني، الدقائق، الساعات، الأيام، الأسابيع، والأشهر</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-time">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-time"></div>
+      </section>
+
+      <section class="tool-view" id="tool-conv-temp" data-tool="conv-temp" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل درجة الحرارة</h2>
+            <p>تحويل فوري بين السيليزية (°C) والفهرنهايت (°F) والكلفن (K)</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-temp">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-temp"></div>
+      </section>
+
+      <section class="tool-view" id="tool-conv-area" data-tool="conv-area" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل المساحة</h2>
+            <p>يشمل المتر المربع، الدونم العراقي (2,500 م²)، الهكتار، والقدم المربع</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-area">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-area"></div>
+      </section>
+
+      <section class="tool-view" id="tool-conv-speed" data-tool="conv-speed" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل السرعة</h2>
+            <p>حوّل بين كم/ساعة، متر/ثانية، ميل/ساعة، والعقدة البحرية</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-speed">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-speed"></div>
+      </section>
+
+      <section class="tool-view" id="tool-conv-data" data-tool="conv-data" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>محوّل سعة التخزين والبيانات</h2>
+            <p>حوّل بين البايت، الكيلوبايت، الميجابايت، الجيجابايت، والتيرابايت</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="conv-data">؟ شرح المعادلة</button>
+        </div>
+        <div class="card converter-list" id="conv-list-data"></div>
+      </section>
+
+      <!-- =========================================================
+           18. حاسبة العمر والفرق بين تاريخين
+           ========================================================= -->
+      <section class="tool-view" id="tool-age-date" data-tool="age-date" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة العمر والفرق بين تاريخين</h2>
+            <p>احسب عمرك بدقة متناهية أو الفرق بين أي تاريخين أو أضف أياماً لتاريخ</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="age-date">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab active" data-age-tab="diff">العمر / بين تاريخين</button>
+          <button type="button" class="sub-tab" data-age-tab="add">إضافة / طرح أيام</button>
+        </div>
+
+        <div class="card age-pane" id="age-pane-diff">
+          <div class="input-grid">
+            <div class="field">
+              <label for="ageStartDate">تاريخ الميلاد / البداية</label>
+              <input type="date" id="ageStartDate" value="2005-01-01">
+            </div>
+            <div class="field">
+              <label for="ageEndDate">تاريخ اليوم / النهاية</label>
+              <input type="date" id="ageEndDate">
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">الفرق الدقيق</span>
+            <strong class="hero-value hero-sm" id="ageMainOut">—</strong>
+            <div class="hero-sub-grid">
+              <div><small>إجمالي الأشهر</small><b id="ageTotalMonths">—</b></div>
+              <div><small>إجمالي الأسابيع</small><b id="ageTotalWeeks">—</b></div>
+              <div><small>إجمالي الأيام</small><b id="ageTotalDays">—</b></div>
+              <div><small>إجمالي الساعات</small><b id="ageTotalHours">—</b></div>
+              <div><small>يوم البداية في الأسبوع</small><b id="ageBirthDay">—</b></div>
+              <div><small>المتبقي للمناسبة القادمة</small><b id="ageNextBday">—</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card age-pane" id="age-pane-add" hidden>
+          <div class="input-grid">
+            <div class="field">
+              <label for="dateBaseInput">التاريخ الأساسي</label>
+              <input type="date" id="dateBaseInput">
+            </div>
+            <div class="field">
+              <label for="dateOpSelect">العملية</label>
+              <select id="dateOpSelect">
+                <option value="add">إضافة (+)</option>
+                <option value="sub">طرح (−)</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-grid">
+            <div class="field">
+              <label for="dateDeltaVal">العدد</label>
+              <input type="number" id="dateDeltaVal" inputmode="numeric" value="30" min="0">
+            </div>
+            <div class="field">
+              <label for="dateDeltaUnit">الوحدة</label>
+              <select id="dateDeltaUnit">
+                <option value="days">أيام</option>
+                <option value="weeks">أسابيع</option>
+                <option value="months">أشهر</option>
+                <option value="years">سنوات</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">التاريخ الناتج</span>
+            <strong class="hero-value hero-sm" id="dateCalcOut">—</strong>
+            <p class="hero-note" id="dateCalcDayOut">—</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           19. حاسبة الوقت بين ساعتين
+           ========================================================= -->
+      <section class="tool-view" id="tool-time-diff" data-tool="time-diff" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة الوقت بين ساعتين</h2>
+            <p>احسب مدة العمل أو الشفتات (يدعم منتصف الليل والاستراحة والأجر)</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="time-diff">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="card">
+          <div class="input-grid">
+            <div class="field">
+              <label for="tdStart">وقت البداية</label>
+              <input type="time" id="tdStart" value="08:00">
+            </div>
+            <div class="field">
+              <label for="tdEnd">وقت النهاية</label>
+              <input type="time" id="tdEnd" value="16:30">
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="tdBreak">وقت الاستراحة (بالدقائق)</label>
+              <input type="number" id="tdBreak" inputmode="numeric" value="30" min="0">
+            </div>
+            <div class="field">
+              <label for="tdHourlyRate">الأجر بالساعة <span class="opt">(اختياري)</span></label>
+              <input type="number" id="tdHourlyRate" inputmode="decimal" value="0" placeholder="مثلاً: 5000">
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">المدة الصافية</span>
+            <strong class="hero-value" id="tdMainOut">8 ساعات و 0 دقيقة</strong>
+            <div class="hero-sub-grid">
+              <div><small>بالساعات العشرية</small><b id="tdDecimalOut">8.00 ساعة</b></div>
+              <div><small>إجمالي الدقائق</small><b id="tdMinutesOut">480 دقيقة</b></div>
+              <div><small>إجمالي الثواني</small><b id="tdSecondsOut">28,800 ثانية</b></div>
+              <div><small>الأجر المستحق</small><b id="tdPayOut">—</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           20. حاسبة مساحة الغرفة ومواد البناء
+           ========================================================= -->
+      <section class="tool-view" id="tool-room-area" data-tool="room-area" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة مساحة الغرفة والمواد</h2>
+            <p>احسب المساحة والمحيط والحجم وتقدير قطع السيراميك والصبغ</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="room-area">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="card">
+          <div class="input-grid three-cols">
+            <div class="field">
+              <label for="roomLen">الطول (متر)</label>
+              <input type="number" id="roomLen" inputmode="decimal" value="5" step="0.1">
+            </div>
+            <div class="field">
+              <label for="roomWid">العرض (متر)</label>
+              <input type="number" id="roomWid" inputmode="decimal" value="4" step="0.1">
+            </div>
+            <div class="field">
+              <label for="roomHgt">الارتفاع (متر)</label>
+              <input type="number" id="roomHgt" inputmode="decimal" value="3" step="0.1">
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="tileSize">قياس قطعة الكاشي/السيراميك</label>
+              <select id="tileSize">
+                <option value="0.36" selected>60 × 60 سم (0.36 م²)</option>
+                <option value="0.16">40 × 40 سم (0.16 م²)</option>
+                <option value="0.25">50 × 50 سم (0.25 م²)</option>
+                <option value="0.64">80 × 80 سم (0.64 م²)</option>
+                <option value="0.72">60 × 120 سم (0.72 م²)</option>
+                <option value="0.09">30 × 30 سم (0.09 م²)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="roomWaste">نسبة الهدر/التقطيع (%)</label>
+              <input type="number" id="roomWaste" inputmode="decimal" value="10" min="0" max="30">
+            </div>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">مساحة أرضية الغرفة</span>
+            <strong class="hero-value" id="roomAreaOut">20 م²</strong>
+            <div class="hero-sub-grid">
+              <div><small>محيط الغرفة (للإزار/النعل)</small><b id="roomPerimOut">18 متر</b></div>
+              <div><small>مساحة الجدران الأربعة</small><b id="roomWallsOut">54 م²</b></div>
+              <div><small>حجم الغرفة (للتبريد)</small><b id="roomVolOut">60 م³</b></div>
+              <div><small>سعة السبلت المقترحة</small><b id="roomAcOut">1.5 طن</b></div>
+              <div><small>قطع السيراميك (+هدر)</small><b id="roomTilesOut">62 قطعة</b></div>
+              <div><small>الصبغ التقديري (وجهين)</small><b id="roomPaintOut">11 لتر</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           21. حاسبة الصحة و BMI والسعرات
+           ========================================================= -->
+      <section class="tool-view" id="tool-bmi-health" data-tool="bmi-health" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة الصحة و BMI</h2>
+            <p>مؤشر كتلة الجسم، الوزن المثالي، الاحتياج اليومي من السعرات والماء</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="bmi-health">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="card">
+          <div class="input-grid">
+            <div class="field">
+              <label for="bmiGender">الجنس</label>
+              <select id="bmiGender">
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bmiAge">العمر (سنة)</label>
+              <input type="number" id="bmiAge" inputmode="numeric" value="25" min="5" max="120">
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="bmiWeight">الوزن (كغم)</label>
+              <input type="number" id="bmiWeight" inputmode="decimal" value="75" step="0.5">
+            </div>
+            <div class="field">
+              <label for="bmiHeight">الطول (سم)</label>
+              <input type="number" id="bmiHeight" inputmode="decimal" value="178">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bmiActivity">مستوى النشاط اليومي</label>
+            <select id="bmiActivity">
+              <option value="1.2">خامل (عمل مكتبي بدون رياضة)</option>
+              <option value="1.375" selected>خفيف (رياضة 1–3 أيام أسبوعياً)</option>
+              <option value="1.55">متوسط (رياضة 3–5 أيام أسبوعياً)</option>
+              <option value="1.725">عالي (رياضة شاقة يومياً)</option>
+            </select>
+          </div>
+
+          <div class="hero-result-box bmi-hero" id="bmiHeroBox">
+            <span class="hero-label">مؤشر كتلة الجسم (BMI)</span>
+            <strong class="hero-value" id="bmiValueOut">23.67</strong>
+            <div class="bmi-status-pill" id="bmiStatusOut">وزن طبيعي ومثالي</div>
+            <p class="hero-note">
+              نحافة: أقل من 18.5 • طبيعي: 18.5 – 24.9 • وزن زائد: 25 – 29.9 • سمنة: 30 فأكثر
+            </p>
+            <div class="hero-sub-grid">
+              <div><small>نطاق الوزن الصحي لطولك</small><b id="bmiIdealRangeOut">58.6 – 78.9 كغم</b></div>
+              <div><small>السعرات لثبات الوزن</small><b id="bmiTdeeOut">2,430 سعرة</b></div>
+              <div><small>لإنقاص الوزن تدريجياً</small><b id="bmiCutOut">1,930 سعرة</b></div>
+              <div><small>الاحتياج اليومي للماء</small><b id="bmiWaterOut">2.6 لتر</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           22. حاسبة الوقود وتكلفة الرحلة
+           ========================================================= -->
+      <section class="tool-view" id="tool-fuel-trip" data-tool="fuel-trip" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة الوقود وتكلفة الرحلة</h2>
+            <p>احسب كم لتر بنزين تحتاجه رحلتك وتكلفتها الكلية ولكل راكب</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="fuel-trip">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="card">
+          <div class="input-grid">
+            <div class="field">
+              <label for="fuelDist">المسافة (كيلومتر)</label>
+              <input type="number" id="fuelDist" inputmode="decimal" value="120">
+            </div>
+            <div class="field">
+              <label for="fuelCons">صرف السيارة (لتر لكل 100 كم)</label>
+              <input type="number" id="fuelCons" inputmode="decimal" value="9.5" step="0.1">
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="fuelPrice">سعر اللتر الواحد (د.ع)</label>
+              <input type="number" id="fuelPrice" inputmode="decimal" value="850">
+            </div>
+            <div class="field">
+              <label for="fuelPassengers">عدد الركاب للتقسيم</label>
+              <input type="number" id="fuelPassengers" inputmode="numeric" value="1" min="1">
+            </div>
+          </div>
+
+          <div class="chip-presets">
+            <span>أسعار البنزين الشائعة:</span>
+            <button type="button" class="preset-chip" data-fuel-price="450">عادي (450)</button>
+            <button type="button" class="preset-chip" data-fuel-price="850">محسّن (850)</button>
+            <button type="button" class="preset-chip" data-fuel-price="1250">سوبر (1250)</button>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">التكلفة الإجمالية للرحلة</span>
+            <strong class="hero-value" id="fuelCostOut">9,690 د.ع</strong>
+            <div class="hero-sub-grid">
+              <div><small>الوقود المطلوب</small><b id="fuelLitersOut">11.4 لتر</b></div>
+              <div><small>تكلفة الكيلومتر الواحد</small><b id="fuelPerKmOut">80.8 د.ع</b></div>
+              <div><small>حصة الراكب الواحد</small><b id="fuelPerPassOut">9,690 د.ع</b></div>
+              <div><small>ذهاب وعودة (×2)</small><b id="fuelRoundTripOut">19,380 د.ع</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           23. حاسبة الكهرباء والأمبيرات
+           ========================================================= -->
+      <section class="tool-view" id="tool-electricity" data-tool="electricity" hidden>
+        <div class="tool-head">
+          <div>
+            <h2>حاسبة الكهرباء والأمبيرات</h2>
+            <p>احسب كم أمبير يسحب أي جهاز كهربائي أو كم واط يتحمله اشتراك المولدة</p>
+          </div>
+          <button type="button" class="inline-guide-btn" data-guide="electricity">؟ شرح المعادلة</button>
+        </div>
+
+        <div class="card">
+          <div class="input-grid">
+            <div class="field">
+              <label for="elecWatts">قدرة الجهاز (واط — W)</label>
+              <input type="number" id="elecWatts" inputmode="decimal" value="1500">
+            </div>
+            <div class="field">
+              <label for="elecVolts">الفولتية (V)</label>
+              <input type="number" id="elecVolts" inputmode="decimal" value="220">
+            </div>
+          </div>
+
+          <div class="input-grid">
+            <div class="field">
+              <label for="elecHours">ساعات التشغيل يومياً</label>
+              <input type="number" id="elecHours" inputmode="decimal" value="5" step="0.5">
+            </div>
+            <div class="field">
+              <label for="elecUnitPrice">سعر الوحدة kWh (د.ع)</label>
+              <input type="number" id="elecUnitPrice" inputmode="decimal" value="35">
+            </div>
+          </div>
+
+          <div class="chip-presets">
+            <span>أجهزة شائعة:</span>
+            <button type="button" class="preset-chip" data-elec-w="100">تلفزيون (100W)</button>
+            <button type="button" class="preset-chip" data-elec-w="300">ثلاجة (300W)</button>
+            <button type="button" class="preset-chip" data-elec-w="1500">سبلت 1.5 طن (1500W)</button>
+            <button type="button" class="preset-chip" data-elec-w="2000">سخان/مكواة (2000W)</button>
+          </div>
+
+          <div class="hero-result-box">
+            <span class="hero-label">السحب الكهربائي بالأمبير</span>
+            <strong class="hero-value" id="elecAmpsOut">6.82 أمبير</strong>
+            <div class="hero-sub-grid">
+              <div><small>الاستهلاك اليومي</small><b id="elecDayKwhOut">7.5 kWh</b></div>
+              <div><small>الاستهلاك الشهري (30 يوم)</small><b id="elecMonthKwhOut">225 kWh</b></div>
+              <div><small>التكلفة الشهرية التقريبية</small><b id="elecMonthCostOut">7,875 د.ع</b></div>
+              <div><small>كيلوواط (kW)</small><b id="elecKwOut">1.5 kW</b></div>
+            </div>
+          </div>
+
+          <div class="section-divider"><span>تحويل عكسي: كم واط يعطيك عدد أمبيرات معين؟</span></div>
+          <div class="inline-formula">
+            <span>عندك</span>
+            <input type="number" id="elecRevAmps" inputmode="decimal" value="10">
+            <span>أمبير على 220V =</span>
+            <strong class="accent-inline" id="elecRevWattsOut">2,200 واط</strong>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <span>🧰 صندوق الأدوات — My Toolbox</span>
+      <span>يعمل بدون إنترنت • كل المعادلات في جيبك</span>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       نافذة دليل المساعدة والمعادلات المفصل
+       ========================================================= -->
+  <dialog id="guideModal" class="guide-modal">
+    <div class="modal-header">
+      <div>
+        <h3>📖 دليل المعادلات والمساعدة</h3>
+        <p class="modal-sub">شرح مفصل لكل قانون، خطوات الحساب اليدوي، وأمثلة محلولة</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeGuideBtn" aria-label="إغلاق الدليل">✕</button>
+    </div>
+
+    <div class="guide-toolbar">
+      <div class="guide-mode-tabs">
+        <button type="button" class="guide-tab active" id="guideTabCurrent">شرح الأداة الحالية</button>
+        <button type="button" class="guide-tab" id="guideTabAll">الدليل الشامل (كل المعادلات)</button>
+      </div>
+      <input type="search" id="guideSearchInput" placeholder="ابحث داخل الدليل عن أي معادلة أو مثال...">
+    </div>
+
+    <div class="guide-body" id="guideContent"></div>
+  </dialog>
+
+  <!-- =========================================================
+       نافذة تعديل أسعار صرف العملات
+       ========================================================= -->
+  <dialog id="ratesModal" class="modal">
+    <div class="modal-header">
+      <div>
+        <h3>💱 تعديل أسعار الصرف</h3>
+        <p class="modal-sub">قيمة 1 دولار أمريكي (USD) مقابل كل عملة</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeRatesBtn" aria-label="إغلاق">✕</button>
+    </div>
+    <form id="ratesForm" class="rates-form">
+      <div id="ratesInputsWrap" class="rates-grid"></div>
+      <div class="modal-actions">
+        <button type="submit" class="primary-btn">حفظ الأسعار</button>
+        <button type="button" class="secondary-btn" id="resetRatesBtn">استعادة الافتراضي</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- الإشعار السفلي -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="guide.js"></script>
+  <script src="converters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

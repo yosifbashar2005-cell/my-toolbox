@@ -1,0 +1,21 @@
+{
+  "name": "صندوق الأدوات | My Toolbox",
+  "short_name": "صندوق الأدوات",
+  "description": "تطبيق شامل يجمع الآلة الحاسبة، التحويلات الفورية، وحاسبات التسوق والمال والوقت والمنزل والصحة مع دليل معادلات مفصل",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
