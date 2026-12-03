@@ -6,12 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0b0d14">
-  <meta name="description" content="صندوق الأدوات — تطبيق شامل يضم الآلة الحاسبة، التحويلات الفورية، حاسبات التسوق والمال والوقت والصحة والمنزل مع دليل معادلات مفصل">
-  <title>صندوق الأدوات | My Toolbox</title>
+  <meta name="description" content="صندوق الأدوات — تطبيق شامل يضم 73 أداة وحاسبة للآلة الحاسبة، التحويلات، التجارة، الشحن، الدراسة، التقنية، الوقت، المنزل، الصحة، والألعاب مع دليل معادلات مفصل">
+  <title>صندوق الأدوات | My Toolbox Pro</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tools-extra.css">
 </head>
 <body>
   <!-- خلفية القائمة الجانبية -->
@@ -24,14 +25,14 @@
         <div class="brand-logo">🧰</div>
         <div>
           <h2>صندوق الأدوات</h2>
-          <p>My Toolbox Pro</p>
+          <p>My Toolbox Pro • 73 أداة</p>
         </div>
       </div>
       <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="إغلاق القائمة">✕</button>
     </div>
 
     <div class="drawer-search">
-      <input type="search" id="toolSearchInput" placeholder="ابحث عن أداة... (كيلو، عمر، عملات...)" autocomplete="off">
+      <input type="search" id="toolSearchInput" placeholder="ابحث بين 73 أداة... (شحن، جرد، QR، نرد...)" autocomplete="off">
     </div>
 
     <nav class="drawer-nav" id="drawerNav">
@@ -65,7 +66,7 @@
       </div>
 
       <!-- التحويلات الفورية -->
-      <div class="nav-group open">
+      <div class="nav-group">
         <button type="button" class="nav-group-title" data-toggle-group>
           <span>🔄 التحويلات الفورية</span>
           <span class="chevron">▾</span>
@@ -83,7 +84,7 @@
       </div>
 
       <!-- الوقت والتاريخ -->
-      <div class="nav-group open">
+      <div class="nav-group">
         <button type="button" class="nav-group-title" data-toggle-group>
           <span>📅 الوقت والتاريخ</span>
           <span class="chevron">▾</span>
@@ -95,9 +96,9 @@
       </div>
 
       <!-- المنزل والصحة والحياة اليومية -->
-      <div class="nav-group open">
+      <div class="nav-group">
         <button type="button" class="nav-group-title" data-toggle-group>
-          <span>🏠 المنزل والصحة</span>
+          <span>🛠️ المنزل والطاقة والوقود</span>
           <span class="chevron">▾</span>
         </button>
         <div class="nav-group-items">
@@ -107,12 +108,13 @@
           <button type="button" class="nav-item" data-target="electricity" data-keywords="كهرباء أمبير واط فولت مولدة فاتورة استهلاك">الكهرباء والأمبيرات</button>
         </div>
       </div>
+      <!-- الأقسام الـ 7 الجديدة (50 أداة) تُحقن هنا تلقائياً عبر tools-engine.js -->
     </nav>
 
     <div class="drawer-footer">
       <button type="button" class="guide-cta-btn" id="openFullGuideBtn">
         <span>📖</span>
-        <span>دليل المعادلات والمساعدة الشامل</span>
+        <span>دليل المعادلات والمساعدة الشامل (73 أداة)</span>
       </button>
     </div>
   </aside>
@@ -143,14 +145,19 @@
     <!-- شريط اختصارات سريعة للأدوات الأكثر استخداماً -->
     <div class="quick-bar" id="quickBar" aria-label="وصول سريع">
       <button type="button" class="quick-pill active" data-target="calc-standard">🧮 حاسبة</button>
+      <button type="button" class="quick-pill" data-target="cbm-shipping">📦 شحن CBM</button>
+      <button type="button" class="quick-pill" data-target="cash-counter">💵 جرد القاصة</button>
       <button type="button" class="quick-pill" data-target="weight-price">⚖️ كيلو/غرام</button>
       <button type="button" class="quick-pill" data-target="discount">🏷️ خصم</button>
-      <button type="button" class="quick-pill" data-target="percentage">％ نسبة</button>
       <button type="button" class="quick-pill" data-target="currency">💱 عملات</button>
+      <button type="button" class="quick-pill" data-target="qr-gen">📱 QR</button>
+      <button type="button" class="quick-pill" data-target="pomodoro">🍅 بومودورو</button>
+      <button type="button" class="quick-pill" data-target="scoreboard">🏆 نقاط</button>
+      <button type="button" class="quick-pill" data-target="spin-wheel">🎡 عجلة الحظ</button>
+      <button type="button" class="quick-pill" data-target="quick-notes">📝 مهام</button>
+      <button type="button" class="quick-pill" data-target="percentage">％ نسبة</button>
       <button type="button" class="quick-pill" data-target="split-bill">👥 تقسيم</button>
       <button type="button" class="quick-pill" data-target="age-date">🎂 عمر</button>
-      <button type="button" class="quick-pill" data-target="time-diff">⏱️ وقت</button>
-      <button type="button" class="quick-pill" data-target="room-area">📐 غرفة</button>
       <button type="button" class="quick-pill" data-target="bmi-health">❤️ BMI</button>
     </div>
 
@@ -1259,11 +1266,12 @@
         </div>
       </section>
 
+      <!-- الأدوات الـ 50 الجديدة تُبنى هنا تلقائياً عبر tools-engine.js -->
     </main>
 
     <footer class="app-footer">
-      <span>🧰 صندوق الأدوات — My Toolbox</span>
-      <span>يعمل بدون إنترنت • كل المعادلات في جيبك</span>
+      <span>🧰 صندوق الأدوات — My Toolbox Pro</span>
+      <span>يعمل بدون إنترنت • 73 أداة ومعادلة في جيبك</span>
     </footer>
   </div>
 
@@ -1282,7 +1290,7 @@
     <div class="guide-toolbar">
       <div class="guide-mode-tabs">
         <button type="button" class="guide-tab active" id="guideTabCurrent">شرح الأداة الحالية</button>
-        <button type="button" class="guide-tab" id="guideTabAll">الدليل الشامل (كل المعادلات)</button>
+        <button type="button" class="guide-tab" id="guideTabAll">الدليل الشامل (73 أداة)</button>
       </div>
       <input type="search" id="guideSearchInput" placeholder="ابحث داخل الدليل عن أي معادلة أو مثال...">
     </div>
@@ -1313,8 +1321,22 @@
   <!-- الإشعار السفلي -->
   <div class="toast" id="toast" role="status"></div>
 
+  <!-- ملفات الدليل والمحوّلات -->
   <script src="guide.js"></script>
+  <script src="guide-extra.js"></script>
   <script src="converters.js"></script>
+
+  <!-- محرك وحِزم الأدوات الـ 50 الإضافية -->
+  <script src="tools-engine.js"></script>
+  <script src="tools-business.js"></script>
+  <script src="tools-math.js"></script>
+  <script src="tools-tech.js"></script>
+  <script src="tools-time.js"></script>
+  <script src="tools-home.js"></script>
+  <script src="tools-health.js"></script>
+  <script src="tools-fun.js"></script>
+
+  <!-- المحرك الرئيسي -->
   <script src="app.js"></script>
 </body>
 </html>

@@ -1,11 +1,21 @@
-const CACHE_NAME = "my-toolbox-v3";
+const CACHE_NAME = "my-toolbox-v4";
 const APP_FILES = [
   "./",
   "./index.html",
   "./style.css",
+  "./tools-extra.css",
   "./app.js",
   "./converters.js",
   "./guide.js",
+  "./guide-extra.js",
+  "./tools-engine.js",
+  "./tools-business.js",
+  "./tools-math.js",
+  "./tools-tech.js",
+  "./tools-time.js",
+  "./tools-home.js",
+  "./tools-health.js",
+  "./tools-fun.js",
   "./manifest.json",
   "./icon.svg"
 ];

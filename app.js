@@ -1,5 +1,5 @@
 /* =========================================================
-   🧰 المحرك الرئيسي — صندوق الأدوات (My Toolbox Pro)
+   🧰 المحرك الرئيسي — صندوق الأدوات (My Toolbox Pro • 73 أداة)
    ========================================================= */
 
 (function () {
@@ -70,7 +70,7 @@
   function triggerKeyPress(btn) {
     if (!btn) return;
     btn.classList.remove("is-pressed");
-    void btn.offsetWidth; // إعادة تفعيل الأنيميشن فوراً حتى مع الضغط المتتالي السريع
+    void btn.offsetWidth;
     btn.classList.add("is-pressed");
 
     clearTimeout(btn._pressTimer);
@@ -136,7 +136,6 @@
           onKey(entry.btn.getAttribute(attrName), entry.btn);
         }
         if (handled) {
-          // يمنع Double-Tap Zoom على Safari ويلغي حدث click المتأخر لمنع التكرار
           if (e.cancelable) e.preventDefault();
           lastTouchTime = Date.now();
         }
@@ -160,7 +159,6 @@
   }
 
   function initTouchZoomGuards() {
-    // منع تكبير اللمس المزدوج أو القرص على أزرار التطبيق في Safari
     document.addEventListener(
       "gesturestart",
       (e) => {
@@ -181,7 +179,7 @@
   }
 
   // =========================================================
-  // بيانات عناوين وتصنيفات الأدوات
+  // بيانات عناوين وتصنيفات الأدوات (تُضاف الـ 50 أداة تلقائياً إليها)
   // =========================================================
 
   const TOOL_META = {
@@ -204,10 +202,10 @@
     "conv-data": { title: "محوّل سعة التخزين", category: "التحويلات الفورية" },
     "age-date": { title: "حساب العمر وتاريخين", category: "الوقت والتاريخ" },
     "time-diff": { title: "الوقت بين ساعتين", category: "الوقت والتاريخ" },
-    "room-area": { title: "مساحة الغرفة والمواد", category: "المنزل والصحة" },
-    "bmi-health": { title: "حاسبة الصحة و BMI", category: "المنزل والصحة" },
-    "fuel-trip": { title: "الوقود وتكلفة الرحلة", category: "المنزل والصحة" },
-    "electricity": { title: "الكهرباء والأمبيرات", category: "المنزل والصحة" }
+    "room-area": { title: "مساحة الغرفة والمواد", category: "المنزل والطاقة والوقود" },
+    "bmi-health": { title: "حاسبة الصحة و BMI", category: "المنزل والطاقة والوقود" },
+    "fuel-trip": { title: "الوقود وتكلفة الرحلة", category: "المنزل والطاقة والوقود" },
+    "electricity": { title: "الكهرباء والأمبيرات", category: "المنزل والطاقة والوقود" }
   };
 
   // =========================================================
@@ -242,7 +240,7 @@
   }
 
   // =========================================================
-  // القائمة الجانبية والتنقل بين الأدوات
+  // القائمة الجانبية والتنقل بين الأدوات (73 أداة)
   // =========================================================
 
   function openDrawer() {
@@ -264,7 +262,11 @@
     });
 
     document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.target === toolId);
+      const isActive = btn.dataset.target === toolId;
+      btn.classList.toggle("active", isActive);
+      if (isActive) {
+        btn.closest(".nav-group")?.classList.add("open");
+      }
     });
 
     document.querySelectorAll(".quick-pill").forEach((btn) => {
@@ -304,7 +306,7 @@
       btn.addEventListener("click", () => switchTool(btn.dataset.target));
     });
 
-    // البحث داخل القائمة الجانبية
+    // البحث الفوري في جميع الأدوات الـ 73
     $("toolSearchInput")?.addEventListener("input", (e) => {
       const q = e.target.value.trim().toLowerCase();
       document.querySelectorAll(".nav-group").forEach((group) => {
@@ -441,9 +443,7 @@
       try {
         const val = evalSafeBasic(stdCalc.expr);
         resEl.textContent = fmt(val, 8);
-      } catch {
-        // إبقاء النتيجة كما هي أثناء كتابة المعادلة
-      }
+      } catch {}
     }
   }
 
@@ -512,7 +512,6 @@
       return;
     }
 
-    // إدخال عملية
     if (ops.includes(key)) {
       stdCalc.justEvaluated = false;
       if (!stdCalc.expr && key !== "-") return;
@@ -526,7 +525,6 @@
       return;
     }
 
-    // إدخال نقطة عشرية
     if (key === ".") {
       if (stdCalc.justEvaluated) {
         stdCalc.expr = "0.";
@@ -542,7 +540,6 @@
       return;
     }
 
-    // إدخال رقم
     if (stdCalc.justEvaluated) {
       stdCalc.expr = key;
       stdCalc.justEvaluated = false;
@@ -585,7 +582,6 @@
       copyText($("stdResult")?.textContent || "0");
     });
 
-    // دعم لوحة المفاتيح للكمبيوتر مع تشغيل أنيميشن الزر المطابق
     document.addEventListener("keydown", (e) => {
       if (activeToolId !== "calc-standard") return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
@@ -758,7 +754,6 @@
   // =========================================================
 
   function calcWeightPrice() {
-    // الوضع 1: من الوزن إلى السعر
     const kiloPrice = numVal("wpKiloPrice");
     const weightVal = numVal("wpWeightVal");
     const unit = $("wpWeightUnit")?.value || "g";
@@ -772,7 +767,6 @@
     $("wpQuarterOut").textContent = fmtMoney(kiloPrice * 0.25);
     $("wpHalfOut").textContent = fmtMoney(kiloPrice * 0.5);
 
-    // الوضع 2: من المبلغ إلى الوزن
     const revKilo = numVal("wpRevKiloPrice");
     const budget = numVal("wpBudget");
     if (revKilo > 0) {
@@ -788,7 +782,6 @@
       $("wpPercentKiloOut").textContent = "0%";
     }
 
-    // الوضع 3: مقارنة أيهما أوفر
     const pA = numVal("cmpPriceA");
     const wA = numVal("cmpWeightA");
     const pB = numVal("cmpPriceB");
@@ -1541,12 +1534,13 @@
   }
 
   // =========================================================
-  // تشغيل التطبيق وتسجيل Service Worker
+  // تشغيل التطبيق وتركيب الـ 50 أداة الجديدة وتسجيل Service Worker
   // =========================================================
 
   function initApp() {
     initTouchZoomGuards();
     initTheme();
+    window.ToolboxEngine?.mountAll(TOOL_META);
     initNavigation();
     initStandardCalc();
     initScientificCalc();
