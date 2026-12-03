@@ -91,7 +91,7 @@
 }
 
 /* =========================================================
-   إعادة التعيين والأساسيات + منع التكبير باللمس السريع
+   إعادة التعيين والأساسيات + منع التكبير وقفل تمرير الخلفية
    ========================================================= */
 *,
 *::before,
@@ -118,6 +118,20 @@ body {
   -webkit-font-smoothing: antialiased;
   touch-action: manipulation;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+/* قفل تمرير الصفحة الخلفية تماماً عند فتح نافذة الدليل */
+html.modal-open,
+body.modal-open {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body.modal-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
 }
 
 button,
@@ -404,6 +418,8 @@ button {
 .drawer-nav {
   flex: 1;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 6px 12px 14px;
 }
 
@@ -1068,7 +1084,6 @@ button {
   transform: scale(0.92);
 }
 
-/* تأثير الضغط الواضح والسريع (يعمل مع كل ضغطة حتى السريعة جداً) */
 .key.is-pressed {
   animation: keyPressPop 0.2s var(--ease-out);
   background: var(--surface-3);
@@ -1362,12 +1377,10 @@ button {
 }
 
 /* =========================================================
-   نافذة دليل المساعدة الشامل (Guide Modal) + نافذة الأسعار
+   نافذة دليل المساعدة الشامل (نافذة كاملة على الهاتف + تمرير مستقل)
    ========================================================= */
 dialog.guide-modal,
 dialog.modal {
-  width: min(calc(100% - 24px), 740px);
-  max-height: 88vh;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -1375,10 +1388,23 @@ dialog.modal {
   padding: 0;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.guide-modal {
+  width: min(calc(100% - 24px), 760px);
+  max-width: calc(100vw - 24px);
+  height: 88vh;
+  height: 88dvh;
+  max-height: 92vh;
+  max-height: 92dvh;
 }
 
 dialog.modal {
   width: min(calc(100% - 24px), 480px);
+  max-width: calc(100vw - 24px);
+  max-height: 88vh;
+  max-height: 88dvh;
 }
 
 dialog::backdrop {
@@ -1392,12 +1418,14 @@ dialog[open] {
 }
 
 .modal-header {
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   padding: 16px 18px;
   border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .modal-header h3 {
@@ -1413,6 +1441,7 @@ dialog[open] {
 }
 
 .guide-toolbar {
+  flex-shrink: 0;
   padding: 12px 18px;
   border-bottom: 1px solid var(--line);
   background: var(--surface-2);
@@ -1453,7 +1482,7 @@ dialog[open] {
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 14px;
+  font-size: 16px;
   outline: none;
 }
 
@@ -1462,12 +1491,14 @@ dialog[open] {
 }
 
 .guide-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
-  padding: 16px 18px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding: 16px 18px 28px;
+  display: block;
 }
 
 .guide-article {
@@ -1475,6 +1506,11 @@ dialog[open] {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 16px;
+  margin-bottom: 16px;
+}
+
+.guide-article:last-child {
+  margin-bottom: 0;
 }
 
 .guide-article-head {
@@ -1506,14 +1542,14 @@ dialog[open] {
 
 .guide-summary {
   margin: 0 0 12px;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text-soft);
   line-height: 1.75;
 }
 
 .guide-section-title {
   margin: 14px 0 8px;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--accent-bright);
 }
@@ -1529,18 +1565,19 @@ dialog[open] {
   font-weight: 700;
   color: var(--text);
   line-height: 1.8;
+  word-break: break-word;
 }
 
 .guide-steps {
   margin: 6px 0 10px;
   padding-inline-start: 20px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-soft);
   line-height: 1.85;
 }
 
 .guide-steps li {
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .guide-example-box {
@@ -1548,8 +1585,8 @@ dialog[open] {
   border: 1px solid rgba(47, 214, 142, 0.28);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
-  margin-top: 8px;
-  font-size: 12.5px;
+  margin-top: 10px;
+  font-size: 13px;
   color: var(--text);
   line-height: 1.8;
 }
@@ -1562,11 +1599,11 @@ dialog[open] {
   background: var(--amber-soft);
   border: 1px solid rgba(255, 184, 77, 0.28);
   border-radius: var(--radius-sm);
-  padding: 10px 14px;
+  padding: 11px 14px;
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-soft);
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .guide-empty {
@@ -1578,8 +1615,13 @@ dialog[open] {
 
 /* نافذة تعديل أسعار العملات */
 .rates-form {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 16px 18px 20px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 .rates-grid {
@@ -1676,8 +1718,32 @@ dialog[open] {
 }
 
 /* =========================================================
-   التجاوب مع الشاشات الصغيرة
+   التجاوب مع الشاشات الصغيرة (نافذة الدليل بملء الشاشة)
    ========================================================= */
+@media (max-width: 768px) {
+  dialog.guide-modal {
+    width: 100vw;
+    width: 100%;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    inset: 0;
+    border-radius: 0;
+    border: 0;
+  }
+
+  dialog.guide-modal .modal-header {
+    padding-top: calc(14px + env(safe-area-inset-top));
+  }
+
+  dialog.guide-modal .guide-body {
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+}
+
 @media (max-width: 560px) {
   .app-shell {
     width: min(100% - 18px, 780px);

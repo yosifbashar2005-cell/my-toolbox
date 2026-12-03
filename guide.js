@@ -485,7 +485,7 @@
       example:
         "<strong>مثال:</strong> شخص وزنه 75 كغم وطوله 178 سم (1.78 م):<br>مربع الطول = 1.78 × 1.78 = 3.1684.<br>BMI = 75 ÷ 3.1684 = <strong>23.67</strong> (ضمن النطاق الطبيعي والمثالي 18.5 – 24.9).<br>الماء اليومي ≈ 75 × 0.035 = <strong>2.6 لتر</strong>.",
       tip:
-        "ملاحظة طبية مهمة: مؤشر BMI لا يفرّق بين الكتلة العضلية والدهون، لذلك قد يظهر الرياضيون أصحاب العضلات العالية برقم أعلى قليلاً رغم لياقتهم العالية."
+        "معلومة مهمة: مؤشر BMI لا يفرّق بين الكتلة العضلية والدهون، لذلك قد يظهر الرياضيون أصحاب العضلات العالية برقم أعلى قليلاً رغم لياقتهم العالية."
     },
 
     "fuel-trip": {
@@ -538,6 +538,33 @@
 
   let currentGuideTool = "calc-standard";
   let showAllMode = false;
+  let savedScrollY = 0;
+  let isScrollLocked = false;
+
+  function lockBodyScroll() {
+    if (isScrollLocked) return;
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.classList.add("modal-open");
+    document.body.classList.add("modal-open");
+    document.body.style.top = `-${savedScrollY}px`;
+    isScrollLocked = true;
+  }
+
+  function unlockBodyScroll() {
+    if (!isScrollLocked) return;
+    document.documentElement.classList.remove("modal-open");
+    document.body.classList.remove("modal-open");
+    document.body.style.top = "";
+
+    const prevBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+    window.scrollTo(0, savedScrollY);
+    requestAnimationFrame(() => {
+      document.documentElement.style.scrollBehavior = prevBehavior;
+    });
+
+    isScrollLocked = false;
+  }
 
   function escapeHtml(str) {
     return String(str ?? "").replace(/[&<>"']/g, (c) => ({
@@ -598,7 +625,6 @@
     const query = (searchInput?.value || "").trim().toLowerCase();
 
     if (query) {
-      // عند البحث نبحث في الدليل بالكامل
       const matches = Object.entries(GUIDE_DATA).filter(([, item]) => {
         const haystack = [
           item.title,
@@ -648,6 +674,7 @@
     if (searchInput) searchInput.value = "";
 
     renderGuideContent();
+    lockBodyScroll();
 
     if (!modal.open) {
       modal.showModal();
@@ -666,6 +693,21 @@
     modal?.addEventListener("click", (e) => {
       if (e.target === modal) modal.close();
     });
+
+    // فك قفل تمرير الصفحة الخلفية تلقائياً عند إغلاق النافذة بأي طريقة
+    modal?.addEventListener("close", unlockBodyScroll);
+    modal?.addEventListener("cancel", unlockBodyScroll);
+
+    // منع تمرير الصفحة الخلفية عند لمس ترويسة الدليل أو الخلفية على الآيفون
+    modal?.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!e.target.closest(".guide-body, input")) {
+          if (e.cancelable) e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
 
     tabCurrent?.addEventListener("click", () => {
       showAllMode = false;
