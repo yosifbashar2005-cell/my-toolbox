@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-toolbox-v1";
+const CACHE_NAME = "my-toolbox-v2";
 const APP_FILES = [
   "./",
   "./index.html",

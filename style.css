@@ -91,7 +91,7 @@
 }
 
 /* =========================================================
-   إعادة التعيين والأساسيات
+   إعادة التعيين والأساسيات + منع التكبير باللمس السريع
    ========================================================= */
 *,
 *::before,
@@ -104,6 +104,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
 }
 
 body {
@@ -115,6 +116,7 @@ body {
   font-family: "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
   transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
@@ -124,11 +126,15 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+  touch-action: manipulation;
 }
 
 button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 [hidden] {
@@ -155,6 +161,29 @@ button {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes keyPressPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes keyPressRipple {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
   }
 }
 
@@ -363,7 +392,7 @@ button {
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--surface-2);
-  font-size: 12px;
+  font-size: 14px;
   outline: none;
 }
 
@@ -644,7 +673,7 @@ button {
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   outline: none;
@@ -686,10 +715,19 @@ button {
   transition: all 0.15s var(--ease);
 }
 
-.step-btn:hover {
+.step-btn:active {
+  transform: scale(0.92);
   background: var(--accent);
   color: #ffffff;
   border-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .step-btn:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
 }
 
 .chip-presets {
@@ -717,10 +755,19 @@ button {
   transition: all 0.16s var(--ease);
 }
 
-.preset-chip:hover {
+.preset-chip:active {
+  transform: scale(0.94);
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent-bright);
+}
+
+@media (hover: hover) {
+  .preset-chip:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-bright);
+  }
 }
 
 /* =========================================================
@@ -821,7 +868,7 @@ button {
 }
 
 /* =========================================================
-   الآلة الحاسبة (القياسية والعلمية — بنفس تصميم الصورة)
+   الآلة الحاسبة (القياسية والعلمية + أنيميشن الضغط الفوري)
    ========================================================= */
 .calc-card {
   background: var(--surface);
@@ -829,6 +876,7 @@ button {
   border-radius: var(--radius-lg);
   padding: 18px;
   box-shadow: var(--shadow);
+  touch-action: manipulation;
 }
 
 .calc-display {
@@ -956,6 +1004,9 @@ button {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .calc-grid.sci-grid {
@@ -964,6 +1015,8 @@ button {
 }
 
 .key {
+  position: relative;
+  overflow: hidden;
   height: 62px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -973,8 +1026,23 @@ button {
   font-weight: 600;
   display: grid;
   place-items: center;
-  transition: transform 0.1s var(--ease), background 0.15s var(--ease), box-shadow 0.15s var(--ease);
+  touch-action: manipulation;
+  -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
+  will-change: transform;
+  transition: transform 0.08s var(--ease), background 0.14s var(--ease), border-color 0.14s var(--ease), box-shadow 0.14s var(--ease);
+}
+
+.key::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at center, rgba(101, 122, 255, 0.5) 0%, rgba(101, 122, 255, 0) 72%);
+  opacity: 0;
+  transform: scale(0.35);
+  pointer-events: none;
 }
 
 .sci-grid .key {
@@ -983,12 +1051,39 @@ button {
   border-radius: 12px;
 }
 
-.key:hover {
-  background: var(--surface-3);
+@media (hover: hover) {
+  .key:hover {
+    background: var(--surface-3);
+  }
+  .key-sci:hover {
+    background: rgba(79, 103, 255, 0.22);
+  }
+  .key-op:hover,
+  .key-eq:hover {
+    filter: brightness(1.08);
+  }
 }
 
 .key:active {
-  transform: scale(0.94);
+  transform: scale(0.92);
+}
+
+/* تأثير الضغط الواضح والسريع (يعمل مع كل ضغطة حتى السريعة جداً) */
+.key.is-pressed {
+  animation: keyPressPop 0.2s var(--ease-out);
+  background: var(--surface-3);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 0 14px var(--accent-glow);
+  color: #ffffff;
+}
+
+:root[data-theme="light"] .key.is-pressed {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.key.is-pressed::after {
+  animation: keyPressRipple 0.24s var(--ease-out);
 }
 
 .key-fn {
@@ -1005,10 +1100,6 @@ button {
   font-weight: 700;
 }
 
-.key-sci:hover {
-  background: rgba(79, 103, 255, 0.22);
-}
-
 .key-op,
 .key-eq {
   background: linear-gradient(145deg, var(--accent-bright), var(--accent-deep));
@@ -1017,9 +1108,18 @@ button {
   box-shadow: 0 6px 14px var(--accent-glow);
 }
 
-.key-op:hover,
-.key-eq:hover {
-  filter: brightness(1.08);
+.key-op::after,
+.key-eq::after {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.key-op.is-pressed,
+.key-eq.is-pressed {
+  background: linear-gradient(145deg, var(--accent-bright), var(--accent-deep));
+  filter: brightness(1.18);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 18px var(--accent-glow);
+  color: #ffffff !important;
 }
 
 /* =========================================================
@@ -1070,7 +1170,7 @@ button {
   border: 1px solid var(--line);
   background: var(--surface-2);
   color: var(--text);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   direction: ltr;
   text-align: left;
@@ -1131,7 +1231,7 @@ button {
   width: auto;
   flex: 1 1 110px;
   min-height: 42px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .accent-inline {
@@ -1353,7 +1453,7 @@ dialog[open] {
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 12.5px;
+  font-size: 14px;
   outline: none;
 }
 
@@ -1503,7 +1603,7 @@ dialog[open] {
   border-radius: var(--radius-xs);
   border: 1px solid var(--line);
   background: var(--surface-2);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   direction: ltr;
   text-align: right;

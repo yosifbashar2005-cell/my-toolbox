@@ -64,6 +64,123 @@
   }
 
   // =========================================================
+  // أنيميشن الضغط الفوري ومنع التكبير عند اللمس السريع
+  // =========================================================
+
+  function triggerKeyPress(btn) {
+    if (!btn) return;
+    btn.classList.remove("is-pressed");
+    void btn.offsetWidth; // إعادة تفعيل الأنيميشن فوراً حتى مع الضغط المتتالي السريع
+    btn.classList.add("is-pressed");
+
+    clearTimeout(btn._pressTimer);
+    btn._pressTimer = setTimeout(() => {
+      btn.classList.remove("is-pressed");
+    }, 220);
+
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate(8);
+      } catch {}
+    }
+  }
+
+  function bindFastKeypad(keypadEl, attrName, onKey) {
+    if (!keypadEl) return;
+
+    const activeTouches = new Map();
+    let lastTouchTime = 0;
+
+    keypadEl.addEventListener(
+      "touchstart",
+      (e) => {
+        for (const touch of e.changedTouches) {
+          const btn = touch.target?.closest?.(`[${attrName}]`);
+          if (!btn) continue;
+          activeTouches.set(touch.identifier, {
+            btn,
+            x: touch.clientX,
+            y: touch.clientY
+          });
+          triggerKeyPress(btn);
+        }
+      },
+      { passive: true }
+    );
+
+    keypadEl.addEventListener(
+      "touchmove",
+      (e) => {
+        for (const touch of e.changedTouches) {
+          const entry = activeTouches.get(touch.identifier);
+          if (!entry) continue;
+          const dx = Math.abs(touch.clientX - entry.x);
+          const dy = Math.abs(touch.clientY - entry.y);
+          if (dx > 12 || dy > 12) {
+            activeTouches.delete(touch.identifier);
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    keypadEl.addEventListener(
+      "touchend",
+      (e) => {
+        let handled = false;
+        for (const touch of e.changedTouches) {
+          const entry = activeTouches.get(touch.identifier);
+          if (!entry) continue;
+          activeTouches.delete(touch.identifier);
+          handled = true;
+          onKey(entry.btn.getAttribute(attrName), entry.btn);
+        }
+        if (handled) {
+          // يمنع Double-Tap Zoom على Safari ويلغي حدث click المتأخر لمنع التكرار
+          if (e.cancelable) e.preventDefault();
+          lastTouchTime = Date.now();
+        }
+      },
+      { passive: false }
+    );
+
+    keypadEl.addEventListener("touchcancel", (e) => {
+      for (const touch of e.changedTouches) {
+        activeTouches.delete(touch.identifier);
+      }
+    });
+
+    keypadEl.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchTime < 500) return;
+      const btn = e.target.closest(`[${attrName}]`);
+      if (!btn) return;
+      triggerKeyPress(btn);
+      onKey(btn.getAttribute(attrName), btn);
+    });
+  }
+
+  function initTouchZoomGuards() {
+    // منع تكبير اللمس المزدوج أو القرص على أزرار التطبيق في Safari
+    document.addEventListener(
+      "gesturestart",
+      (e) => {
+        if (e.cancelable) e.preventDefault();
+      },
+      { passive: false }
+    );
+
+    document.addEventListener(
+      "dblclick",
+      (e) => {
+        if (e.target.closest("button, .calc-card")) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+  }
+
+  // =========================================================
   // بيانات عناوين وتصنيفات الأدوات
   // =========================================================
 
@@ -301,7 +418,6 @@
     let clean = expression.replace(/[^0-9+\-*/.%()]/g, "");
     clean = clean.replace(/[+\-*/.]+$/, "");
     if (!clean) return 0;
-    // استبدال النسبة المئوية بقسمة على 100
     clean = clean.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
     const fn = new Function(`"use strict"; return (${clean});`);
     const result = fn();
@@ -439,10 +555,8 @@
   function initStandardCalc() {
     loadStdHistory();
 
-    $("stdKeypad")?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-std]");
-      if (!btn) return;
-      handleStdInput(btn.dataset.std);
+    bindFastKeypad($("stdKeypad"), "data-std", (key) => {
+      handleStdInput(key);
     });
 
     $("toggleStdHistoryBtn")?.addEventListener("click", () => {
@@ -471,20 +585,27 @@
       copyText($("stdResult")?.textContent || "0");
     });
 
-    // دعم لوحة المفاتيح للكمبيوتر
+    // دعم لوحة المفاتيح للكمبيوتر مع تشغيل أنيميشن الزر المطابق
     document.addEventListener("keydown", (e) => {
       if (activeToolId !== "calc-standard") return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
       if (document.querySelector("dialog[open]")) return;
 
-      if (/^[0-9.]$/.test(e.key)) handleStdInput(e.key);
-      else if (["+", "-", "*", "/"].includes(e.key)) handleStdInput(e.key);
+      let mapped = null;
+      if (/^[0-9.]$/.test(e.key)) mapped = e.key;
+      else if (["+", "-", "*", "/"].includes(e.key)) mapped = e.key;
       else if (e.key === "Enter" || e.key === "=") {
         e.preventDefault();
-        handleStdInput("=");
-      } else if (e.key === "Backspace") handleStdInput("back");
-      else if (e.key === "Escape") handleStdInput("clear");
-      else if (e.key === "%") handleStdInput("percent");
+        mapped = "=";
+      } else if (e.key === "Backspace") mapped = "back";
+      else if (e.key === "Escape") mapped = "clear";
+      else if (e.key === "%") mapped = "percent";
+
+      if (mapped !== null) {
+        const keyBtn = $("stdKeypad")?.querySelector(`[data-std="${mapped}"]`);
+        triggerKeyPress(keyBtn);
+        handleStdInput(mapped);
+      }
     });
   }
 
@@ -511,7 +632,6 @@
   function evalScientific(rawExpr, isDeg) {
     if (!rawExpr) return 0;
 
-    // موازنة الأقواس تلقائياً إن نسي المستخدم إغلاقها
     let expr = rawExpr.trim();
     const openCount = (expr.match(/\(/g) || []).length;
     const closeCount = (expr.match(/\)/g) || []).length;
@@ -519,23 +639,16 @@
       expr += ")".repeat(openCount - closeCount);
     }
 
-    // استبدال الثوابت والضرب الضمني
     expr = expr
       .replace(/(\d|\))(?=(sin|cos|tan|log|ln|sqrt|abs|pi|e|\())/g, "$1*")
       .replace(/(pi|e)(?=(\d|\())/g, "$1*")
       .replace(/\bpi\b/g, "Math.PI")
       .replace(/\be\b/g, "Math.E");
 
-    // تحويل النسبة المئوية
     expr = expr.replace(/(\d+(?:\.\d+)?)%/g, "($1/100)");
-
-    // تحويل المضروب (أرقام أو أقواس متبوعة بـ !)
     expr = expr.replace(/(\d+(?:\.\d+)?|\([^()]+\))!/g, "_fact($1)");
-
-    // تحويل الأسس ^ إلى **
     expr = expr.replace(/\^/g, "**");
 
-    // تحويل الدوال العلمية
     expr = expr
       .replace(/\bsin\(/g, "_sin(")
       .replace(/\bcos\(/g, "_cos(")
@@ -582,6 +695,48 @@
     if ($("sciExpression")) $("sciExpression").textContent = pretty;
   }
 
+  function handleSciInput(val) {
+    if (val === "clear") {
+      sciCalc.expr = "";
+      sciCalc.justEvaluated = false;
+      $("sciExpression").textContent = "0";
+      $("sciResult").textContent = "0";
+      return;
+    }
+
+    if (val === "back") {
+      sciCalc.expr = sciCalc.expr.slice(0, -1);
+      sciCalc.justEvaluated = false;
+      updateSciDisplay();
+      return;
+    }
+
+    if (val === "=") {
+      if (!sciCalc.expr) return;
+      try {
+        const res = evalScientific(sciCalc.expr, sciCalc.isDeg);
+        $("sciResult").textContent = fmt(res, 10);
+        sciCalc.expr = String(res);
+        sciCalc.justEvaluated = true;
+      } catch {
+        $("sciResult").textContent = "خطأ رياضي";
+        sciCalc.justEvaluated = true;
+      }
+      return;
+    }
+
+    const isOp = ["+", "-", "*", "/", "^", "^2", "%", "!"].includes(val);
+    if (sciCalc.justEvaluated && !isOp) {
+      sciCalc.expr = val;
+      sciCalc.justEvaluated = false;
+    } else {
+      sciCalc.expr += val;
+      sciCalc.justEvaluated = false;
+    }
+
+    updateSciDisplay();
+  }
+
   function initScientificCalc() {
     $("sciAngleModeBtn")?.addEventListener("click", () => {
       sciCalc.isDeg = !sciCalc.isDeg;
@@ -593,50 +748,8 @@
       copyText($("sciResult")?.textContent || "0");
     });
 
-    $("sciKeypad")?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-sci]");
-      if (!btn) return;
-      const val = btn.dataset.sci;
-
-      if (val === "clear") {
-        sciCalc.expr = "";
-        sciCalc.justEvaluated = false;
-        $("sciExpression").textContent = "0";
-        $("sciResult").textContent = "0";
-        return;
-      }
-
-      if (val === "back") {
-        sciCalc.expr = sciCalc.expr.slice(0, -1);
-        sciCalc.justEvaluated = false;
-        updateSciDisplay();
-        return;
-      }
-
-      if (val === "=") {
-        if (!sciCalc.expr) return;
-        try {
-          const res = evalScientific(sciCalc.expr, sciCalc.isDeg);
-          $("sciResult").textContent = fmt(res, 10);
-          sciCalc.expr = String(res);
-          sciCalc.justEvaluated = true;
-        } catch {
-          $("sciResult").textContent = "خطأ رياضي";
-          sciCalc.justEvaluated = true;
-        }
-        return;
-      }
-
-      const isOp = ["+", "-", "*", "/", "^", "^2", "%", "!"].includes(val);
-      if (sciCalc.justEvaluated && !isOp) {
-        sciCalc.expr = val;
-        sciCalc.justEvaluated = false;
-      } else {
-        sciCalc.expr += val;
-        sciCalc.justEvaluated = false;
-      }
-
-      updateSciDisplay();
+    bindFastKeypad($("sciKeypad"), "data-sci", (val) => {
+      handleSciInput(val);
     });
   }
 
@@ -747,17 +860,14 @@
   // =========================================================
 
   function calcPercentages() {
-    // 1. س% من ص
     const r1 = numVal("pct1Rate");
     const b1 = numVal("pct1Base");
     $("pct1Out").textContent = fmt((r1 / 100) * b1, 2);
 
-    // 2. س يمثل كم % من ص
     const p2 = numVal("pct2Part");
     const w2 = numVal("pct2Whole");
     $("pct2Out").textContent = w2 !== 0 ? `${fmt((p2 / w2) * 100, 2)}%` : "—";
 
-    // 3. نسبة الزيادة أو النقصان
     const f3 = numVal("pct3From");
     const t3 = numVal("pct3To");
     if (f3 !== 0) {
@@ -770,7 +880,6 @@
       $("pct3Out").textContent = "—";
     }
 
-    // 4. إضافة أو طرح نسبة
     const b4 = numVal("pct4Base");
     const r4 = numVal("pct4Rate");
     const op4 = $("pct4Op")?.value || "add";
@@ -793,7 +902,6 @@
   // =========================================================
 
   function calcDiscount() {
-    // بعد الخصم
     const orig = numVal("discOrigPrice");
     const d1 = numVal("discPercent");
     const d2 = numVal("discExtra");
@@ -809,7 +917,6 @@
     $("discSavedOut").textContent = fmt(saved, 2);
     $("discEffRateOut").textContent = `${fmt(effRate, 2)}%`;
 
-    // قبل الخصم (عكسي)
     const afterVal = numVal("discAfterPrice");
     const appliedPct = numVal("discAppliedPct");
     if (appliedPct >= 100) {
@@ -891,7 +998,6 @@
     $("currRateHint").textContent = `1 ${fromCode} = ${fmt(unitRate, unitRate >= 100 ? 0 : 4)} ${toCode}`;
     $("currMainOut").textContent = `${fmt(converted, toMeta.decimals)} ${toMeta.symbol}`;
 
-    // جدول جميع العملات الأخرى
     const grid = $("currencyAllGrid");
     if (!grid) return;
     grid.innerHTML = CURRENCIES.filter((c) => c.code !== fromCode)
@@ -1026,7 +1132,6 @@
   // =========================================================
 
   function calcProfit() {
-    // حساب الربح الفعلي
     const buy = numVal("profBuy");
     const extra = numVal("profExtra");
     const sell = numVal("profSell");
@@ -1045,7 +1150,6 @@
     $("profTotalCostOut").textContent = fmt(totalCost, 2);
     $("profTotalRevOut").textContent = fmt(totalRev, 2);
 
-    // تحديد سعر البيع
     const tCost = numVal("profTargetCost");
     const tRate = numVal("profTargetRate");
     const sellMarkup = tCost * (1 + tRate / 100);
@@ -1156,7 +1260,6 @@
 
     const dayName = new Intl.DateTimeFormat("ar-IQ", { weekday: "long" }).format(d1);
 
-    // المتبقي للمناسبة القادمة (عيد الميلاد القادم نسبةً لتاريخ النهاية)
     let nextAnniv = new Date(end.getFullYear(), d1.getMonth(), d1.getDate());
     if (nextAnniv < end) {
       nextAnniv = new Date(end.getFullYear() + 1, d1.getMonth(), d1.getDate());
@@ -1231,7 +1334,6 @@
 
     if (Number.isNaN(startMins) || Number.isNaN(endMins)) return;
 
-    // دعم الشفت الليلي عبر منتصف الليل
     if (endMins < startMins) endMins += 1440;
 
     const netMins = Math.max(0, endMins - startMins - breakMins);
@@ -1274,7 +1376,6 @@
     const tilesNeeded = Math.ceil((floorArea / tileArea) * (1 + wastePct / 100));
     const paintLiters = Math.ceil((wallsArea * 2) / 10);
 
-    // تقدير سعة السبلت المناسبة لأجواء العراق (حوالي 300 BTU لكل متر مكعب)
     const rawTons = (volume * 300) / 12000;
     let acLabel = "1 طن";
     if (rawTons <= 1.05) acLabel = "1 طن";
@@ -1420,7 +1521,6 @@
     $("elecMonthCostOut").textContent = fmtMoney(monthCost);
     $("elecKwOut").textContent = `${fmt(kw, 2)} kW`;
 
-    // التحويل العكسي: أمبير -> واط
     const revAmps = Math.max(0, numVal("elecRevAmps"));
     $("elecRevWattsOut").textContent = `${fmt(revAmps * volts, 0)} واط`;
   }
@@ -1445,6 +1545,7 @@
   // =========================================================
 
   function initApp() {
+    initTouchZoomGuards();
     initTheme();
     initNavigation();
     initStandardCalc();
